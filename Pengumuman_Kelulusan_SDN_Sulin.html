@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengumuman Kelulusan SDN Sulin 2025/2026</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9}
+.header{background:linear-gradient(135deg,#003b8e,#0b5ed7);color:#fff;text-align:center;padding:30px}
+.logo{width:140px}
+.container{max-width:900px;margin:auto;padding:20px}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.1);margin-top:20px}
+#countdown{font-size:32px;font-weight:bold;text-align:center}
+input{width:70%;padding:12px}
+button{padding:12px 20px;background:#0b5ed7;color:#fff;border:none}
+.footer{background:#003b8e;color:#fff;text-align:center;padding:15px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="header">
+<img src="logo-sekolah.png" class="logo">
+<h1>PENGUMUMAN KELULUSAN</h1>
+<h2>SD NEGERI SULIN</h2>
+<h3>Tahun Pelajaran 2025/2026</h3>
+</div>
+
+<div class="container">
+<div class="card">
+<h3>Pengumuman Dibuka Dalam</h3>
+<div id="countdown"></div>
+</div>
+
+<div class="card">
+<h3>Cek Hasil Kelulusan</h3>
+<input type="text" id="nisn" placeholder="Masukkan NISN">
+<button onclick="cek()">CEK HASIL</button>
+<div id="hasil"></div>
+</div>
+</div>
+
+<div class="footer">SD Negeri Sulin © 2026</div>
+
+<script>
+const data=[
+{nisn:"3147921157",nama:"AHMAD RIZKI",status:"LULUS"},
+{nisn:"3132204328",nama:"Aldi Saputra",status:"LULUS"}
+];
+
+const target=new Date("2026-06-03T09:00:00+08:00").getTime();
+setInterval(()=>{
+let now=new Date().getTime();
+let d=target-now;
+let h=Math.floor(d/(1000*60*60*24));
+let j=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+let m=Math.floor((d%(1000*60*60))/(1000*60));
+let s=Math.floor((d%(1000*60))/1000);
+document.getElementById('countdown').innerHTML=`${h} Hari ${j} Jam ${m} Menit ${s} Detik`;
+},1000);
+
+function cek(){
+let n=document.getElementById('nisn').value;
+let x=data.find(a=>a.nisn===n);
+document.getElementById('hasil').innerHTML=x?
+`<h2>${x.nama}</h2><h1 style='color:green'>${x.status}</h1>`:
+`<h3 style='color:red'>NISN tidak ditemukan</h3>`;
+}
+</script>
+</body>
+</html>
